@@ -41,7 +41,7 @@ body {
   text-align: center;
   background:
     radial-gradient(ellipse at 50% 42%, transparent 42%, #090a0a55 100%),
-    #181919 url("assets/wiped-slate.webp") center / cover no-repeat;
+    #181919 url("assets/wiped-slate.svg") center / cover no-repeat;
   overflow: hidden;
 }
 header, footer { position: relative; z-index: 1; width: 78%; }
@@ -73,8 +73,8 @@ header { margin-top: 16.4cqw; }
   stroke-width: 1.8;
   stroke-linecap: round;
   fill: none;
-  -webkit-mask: url("assets/chalk-pressure.png") center / 16cqw;
-  mask: url("assets/chalk-pressure.png") center / 16cqw;
+  -webkit-mask: url("assets/chalk-pressure.svg") center / 16cqw;
+  mask: url("assets/chalk-pressure.svg") center / 16cqw;
 }
 .chalk-rule-dot { fill: #d7bf8b; stroke: none; }
 h1 {
@@ -92,16 +92,16 @@ h1 {
   --chalk-grain-size: 9.5cqw;
 }
 h1 { --chalk-grain-size: 20cqw; }
-h1:not(.lettered), .glyph, .strength {
-  -webkit-mask-image: url("assets/chalk-pressure.png");
-  mask-image: url("assets/chalk-pressure.png");
+h1:not(.lettered), .glyph {
+  -webkit-mask-image: url("assets/chalk-pressure.svg");
+  mask-image: url("assets/chalk-pressure.svg");
   -webkit-mask-size: var(--chalk-grain-size, 56px);
   mask-size: var(--chalk-grain-size, 56px);
   -webkit-mask-position: var(--chalk-grain-offset, 0) center;
   mask-position: var(--chalk-grain-offset, 0) center;
 }
 h1:not(.lettered), h1 .glyph:not(.drawn-capital) {
-  background: url("assets/slate.png"), linear-gradient(170deg, var(--chalk-light, #e5e6b3), var(--chalk, #b4ca82) 72%, var(--chalk-dark, #a0b976));
+  background: linear-gradient(170deg, var(--chalk-light, #e5e6b3), var(--chalk, #b4ca82) 72%, var(--chalk-dark, #a0b976));
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -165,30 +165,43 @@ footer { position: absolute; bottom: 3%; }
 footer .divider { margin-bottom: 1.3cqw; }
 .caption { margin: 0; font-size: 5cqw; line-height: 1; letter-spacing: .06em; }
 .strength { margin: 1.35cqw 0 0; color: #d3bc8d; font-size: 3cqw; letter-spacing: .12em; }
-.strength span { margin: 0 .65em; }
-.motes { position: absolute; inset: 0; pointer-events: none; }
-.motes i {
+
+.motes {
   position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: .45cqw;
-  aspect-ratio: 1.4;
-  border-radius: 30% 60% 50% 40%;
-  background: #ded4b5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ded4b5;
   opacity: .24;
+  pointer-events: none;
 }
-.motes i:nth-child(1) { --x: 15%; --y: 34%; }
-.motes i:nth-child(2) { --x: 8%; --y: 58%; --delay: -2s; }
-.motes i:nth-child(3) { --x: 78%; --y: 31%; --delay: -1s; }
-.motes i:nth-child(4) { --x: 91%; --y: 47%; --delay: -3s; }
-.motes i:nth-child(5) { --x: 73%; --y: 70%; --delay: -.6s; }
-.motes i:nth-child(6) { --x: 22%; --y: 73%; --delay: -1.9s; }
-.motes i:nth-child(7) { --x: 52%; --y: 13%; --delay: -4s; }
+.motes path:nth-child(2n) { --delay: -2s; }
+.motes path:nth-child(3n) { --delay: -3.4s; }
 @keyframes chalk-stroke {
   from { clip-path: polygon(-12% -22%, -12% -22%, -12% 45%, -12% 73%, -12% 116%, -12% 116%); opacity: .45; }
   to { clip-path: polygon(-12% -22%, 115% -22%, 107% 45%, 113% 73%, 105% 116%, -12% 116%); opacity: 1; }
 }
-.glyph { display: inline-block; }
+.glyph, .chalk-word { display: inline-block; }
+.chalk-letter {
+  display: block;
+  height: 1em;
+  overflow: visible;
+  fill: currentColor;
+}
+.drawn-letter { vertical-align: -.24em; }
+.type .drawn-letter { margin-inline-end: .045em; }
+.caption .drawn-letter { margin-inline-end: .035em; }
+.strength .drawn-letter { margin-inline-end: .08em; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .glyph:nth-child(3n + 1) {
   --chalk-grain-offset: 28%;
   transform: translateY(.035em) rotate(-2.1deg);
@@ -206,7 +219,7 @@ footer .divider { margin-bottom: 1.3cqw; }
 h1 { --write-start: 1000ms; }
 .type { --write-start: 2250ms; }
 .caption { --write-start: 6930ms; }
-.slate.motion-enabled:not(.reset) .glyph {
+.slate.motion-enabled:not(.reset) :is(.type, .caption) .glyph {
   animation: chalk-stroke var(--letter-duration) linear
     calc(var(--write-start) + var(--letter-delay)) both;
 }
@@ -256,7 +269,7 @@ footer .divider { --chalk-start: 6580ms; }
   from { opacity: .12; transform: translateY(-.4cqw); }
   to { opacity: .3; transform: translateY(.6cqw); }
 }
-.slate.motion-enabled:not(.reset) .motes i {
+.slate.motion-enabled:not(.reset) .motes path {
   animation: dust 4.8s ease-in-out var(--delay, 0s) infinite alternate both;
 }
 .controls {
@@ -314,7 +327,6 @@ button:focus-visible { outline: 2px solid #e4ce97; outline-offset: 2px; }
   width: 120%;
   height: 11%;
   background:
-    url("assets/slate.png"),
     radial-gradient(ellipse at 55% 52%, #cec7a26b, transparent 70%),
     repeating-linear-gradient(176deg, transparent 0 1.2cqw, #d7d0b525 1.3cqw 1.5cqw);
   mask-image: radial-gradient(ellipse, #000 25%, transparent 73%);
@@ -364,8 +376,6 @@ button:focus-visible { outline: 2px solid #e4ce97; outline-offset: 2px; }
   font-size: 7cqw;
   line-height: 1;
   color: #e9d6a5;
-  -webkit-mask: url("assets/chalk-pressure.png") center / 12cqw;
-  mask: url("assets/chalk-pressure.png") center / 12cqw;
 }
 .price-amount {
   font-size: 1.33em;

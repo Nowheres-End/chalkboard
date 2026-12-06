@@ -1,4 +1,5 @@
 import rough from './vendor/rough.esm.js';
+import lettering from './assets/chalk-lettering.js';
 import { makeChalkLine, setStrokeTiming } from './art-strokes.js';
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -81,6 +82,21 @@ function drawChalkCapital(character, seed) {
   return letter;
 }
 
+function drawTextOutline(character, weight) {
+  const glyph = lettering[weight][character] || lettering[600][character];
+  if (!glyph) return null;
+  const [advance, outline] = glyph;
+  const letter = document.createElementNS(svgNamespace, 'svg');
+  letter.setAttribute('viewBox', `0 -760 ${advance} 1000`);
+  letter.setAttribute('class', 'chalk-letter');
+  letter.setAttribute('aria-hidden', 'true');
+  letter.style.width = `${advance / 1000}em`;
+  const path = document.createElementNS(svgNamespace, 'path');
+  path.setAttribute('d', outline);
+  letter.append(path);
+  return letter;
+}
+
 function drawDivider() {
   const rule = document.createElementNS(svgNamespace, 'svg');
   rule.setAttribute('class', 'chalk-rule');
@@ -106,4 +122,4 @@ function drawDivider() {
   return rule;
 }
 
-export { drawChalkCapital, drawDivider };
+export { drawChalkCapital, drawDivider, drawTextOutline };

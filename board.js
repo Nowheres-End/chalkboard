@@ -1,4 +1,4 @@
-import { drawChalkCapital, drawDivider } from './strokes.js';
+import { drawChalkCapital, drawDivider, drawTextOutline } from './strokes.js';
 import { loadChalkArtwork, renderChalkArtwork } from './art-strokes.js';
 
 const slate = document.querySelector('.slate');
@@ -79,17 +79,18 @@ let paused = motionPreference.matches;
 let hideTimer;
 let installPrompt;
 
-function letterText(element, text, duration) {
-  const step = duration / Array.from(text.replace(/\s/gu, '')).length;
+function letterText(element, text, duration, weight = 600) {
+  const isHeadline = element === title;
+  const step = duration / Math.max(1, Array.from(text.replace(/\s/gu, '')).length);
   let index = 0;
-  const letters = Array.from(text, character => {
-    if (/\s/u.test(character)) return document.createTextNode(character);
+  function makeLetter(character) {
     const letter = document.createElement('span');
     letter.className = 'glyph';
-    const drawn = element === title ? drawChalkCapital(character, index + 1) : null;
-    if (drawn) {
-      letter.classList.add('drawn-capital');
-      letter.append(drawn);
+    const capital = isHeadline ? drawChalkCapital(character, index + 1) : null;
+    const outline = capital || drawTextOutline(character, weight);
+    if (outline) {
+      letter.classList.add(capital ? 'drawn-capital' : 'drawn-letter');
+      letter.append(outline);
     } else {
       letter.textContent = character;
     }
@@ -97,10 +98,28 @@ function letterText(element, text, duration) {
     letter.style.setProperty('--letter-duration', `${step}ms`);
     letter.setAttribute('aria-hidden', 'true');
     return letter;
+  }
+
+  const parts = text.split(/(\s+)/u).filter(Boolean).flatMap(part => {
+    if (/^\s/u.test(part)) return [document.createTextNode(part)];
+    const letters = Array.from(part, makeLetter);
+    if (isHeadline) return letters;
+    const word = document.createElement('span');
+    word.className = 'chalk-word';
+    word.setAttribute('aria-hidden', 'true');
+    word.append(...letters);
+    return [word];
   });
-  element.setAttribute('aria-label', text.replace(/\s+/gu, ' '));
+  if (isHeadline) {
+    element.setAttribute('aria-label', text.replace(/\s+/gu, ' '));
+  } else {
+    const accessible = document.createElement('span');
+    accessible.className = 'visually-hidden';
+    accessible.textContent = text;
+    parts.unshift(accessible);
+  }
   element.classList.add('lettered');
-  element.replaceChildren(...letters);
+  element.replaceChildren(...parts);
 }
 
 function setPaused(value) {
@@ -140,7 +159,7 @@ function renderBoard(board, artwork) {
   strength.hidden = !isProduct;
   feature.hidden = isProduct;
   caption.hidden = !board.caption;
-  if (!isProduct) featureCopy.textContent = board.description;
+  if (!isProduct) letterText(featureCopy, board.description, 0);
   renderChalkArtwork(isProduct ? fairy : featureArt, artwork, {
     alt: (board.art || board.featureArt).alt
   });
@@ -195,6 +214,11 @@ const [openingArt, botanical] = await Promise.all([
 renderBoard(openingBoard, openingArt);
 for (const sprig of sprigs) renderChalkArtwork(sprig, botanical);
 for (const divider of layer.querySelectorAll('.divider')) divider.replaceChildren(drawDivider());
+const priceAmount = layer.querySelector('.price-amount');
+const priceUnit = layer.querySelector('.price-unit');
+letterText(priceAmount, priceAmount.textContent, 0, 700);
+letterText(priceUnit, priceUnit.textContent, 0);
+letterText(strength, strength.textContent, 0);
 setPaused(paused);
 motionPreference.addEventListener?.('change', event => setPaused(event.matches));
 motionButton.addEventListener('click', () => setPaused(!paused));

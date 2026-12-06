@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 960">
+  <defs>
+    <radialGradient id="stone" cx=".48" cy=".38" r=".76" gradientTransform="scale(1 1.1)">
+      <stop stop-color="#222322"/>
+      <stop offset="1" stop-color="#121313"/>
+    </radialGradient>
+    <filter id="wipe" x="-.3" y="-.6" width="1.6" height="2.2">
+      <feGaussianBlur stdDeviation="13 8"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" stitchTiles="stitch" seed="37"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .58  0 0 0 0 .58  0 0 0 0 .56  .10 .10 .10 0 -.13"/>
+    </filter>
+  </defs>
+  <path fill="url(#stone)" d="M0 0H540V960H0Z"/>
+  <g fill="none" stroke="#c2bfb1" stroke-linecap="round" filter="url(#wipe)">
+    <path opacity=".09" stroke-width="8" d="M-10 100Q175 91 480 101 M100 365Q293 351 551 363 M-19 660Q126 643 425 655 M195 842Q390 848 557 839"/>
+    <path opacity=".06" stroke-width="17" d="M-20 206Q128 211 405 202 M-8 485Q246 492 537 479 M93 557Q380 542 575 551 M18 734Q77 717 357 729"/>
+    <path opacity=".05" stroke-width="5" d="M135 141Q332 125 535 136 M-20 410Q110 406 356 416 M-20 889Q191 872 419 877"/>
+  </g>
+  <path filter="url(#grain)" d="M0 0H540V960H0Z"/>
+</svg>

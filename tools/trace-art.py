@@ -77,6 +77,9 @@ def trace(filename):
     with Image.open(source) as original:
         image = original.convert("RGBA")
     image.thumbnail((1100, 1100))
+    if source.suffix == ".webp":
+        # Tracing treats faint source pixels as solid ink. Discard the extraction halo.
+        image.putalpha(image.getchannel("A").point(lambda value: 255 if value >= 112 else 0))
     buffer = BytesIO()
     image.save(buffer, format="PNG")
     wordmark = filename == WORDMARK

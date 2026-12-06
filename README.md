@@ -16,7 +16,7 @@ Move the pointer or press a key to show the controls. Press **P** to toggle betw
 
 The board writes from top to bottom. Headline letters follow their individual stroke centerlines. Illustrations and botanicals are mounted as inline SVG paths. The contours animate directly in drawing order before their shading is added. Dividers and headlines draw their own SVG strokes. [Rough.js](https://roughjs.com/) 4.6.6 generates the uneven dividers and is bundled locally. The fixed gold wordmark uses an SVG traced from the original full-color asset.
 
-The illustration, sprig, and wordmark SVGs contain vector paths. Run `uv run tools/trace-art.py` from the repository root to regenerate them from the source artwork. Grain and slate textures remain raster, as do the install icons used by browsers. Stroke paths and animation are in `art-strokes.js`, `strokes.js`, and `board.css`, and the eraser timing is in `board.css`. After changing a cached asset, increment the cache version in `sw.js`.
+The illustration, sprig, and wordmark SVGs contain vector paths. Run `uv run tools/trace-art.py` from the repository root to regenerate them from the source artwork. The slate, chalk grain, dust marks, and supporting lettering also render as SVG. The browser install icons stay PNG for compatibility. Run `uv run tools/outline-lettering.py` to regenerate the Caveat SVG outlines. Stroke paths and animation are in `art-strokes.js`, `strokes.js`, and `board.css`, and the eraser timing is in `board.css`. After changing a cached asset, increment the cache version in `sw.js`.
 
 ## Sales and history boards
 
