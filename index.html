@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121412">
+  <meta name="description" content="A portrait chalkboard for Nowhere’s End, featuring Chloris Verte.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="stylesheet" href="board.css">
+  <title>Absinthe | Nowhere’s End</title>
+  <script src="board.js" type="module"></script>
+</head>
+<body>
+  <main class="stage" aria-label="Nowhere’s End portrait display">
+    <article class="board">
+      <div class="slate">
+        <img class="wordmark" src="assets/nowheres-end-wordmark.svg" width="640" height="207" alt="Nowhere’s End">
+        <div class="chalk-layer" id="chalk-layer">
+          <div class="sprig top left" aria-hidden="true"><img src="assets/wormwood-bold.svg" alt=""></div>
+          <header>
+            <div class="divider" aria-hidden="true"><span>◆</span></div>
+            <h1>Chloris<br>Verte</h1>
+            <p class="type">Absinthe Verte</p>
+          </header>
+          <figure class="illustration">
+            <div class="fairy"><img src="assets/chloris-drawn.svg" alt="The Green Fairy with botanical wings, raising a glass"></div>
+            <div class="motes" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </figure>
+          <div class="feature" hidden>
+            <div class="feature-art"></div>
+            <p></p>
+          </div>
+          <div class="sprig bottom right" aria-hidden="true"><img src="assets/wormwood-bold.svg" alt=""></div>
+          <footer>
+            <div class="divider" aria-hidden="true"><span>◆</span></div>
+            <p class="caption">The Green Fairy</p>
+            <p class="price"><strong class="price-amount">$60</strong> per bottle</p>
+            <p class="strength">65% ABV <span aria-hidden="true">·</span> 130 proof</p>
+          </footer>
+        </div>
+        <div class="eraser" aria-hidden="true"></div>
+      </div>
+    </article>
+  </main>
+  <nav class="controls" aria-label="Display controls">
+    <button type="button" id="motion" aria-pressed="false">Pause animation</button>
+    <button type="button" id="replay">Replay</button>
+    <button type="button" id="next">Next board</button>
+    <button type="button" id="fullscreen" hidden>Fullscreen</button>
+    <button type="button" id="install" hidden>Install</button>
+  </nav>
+</body>
+</html>
