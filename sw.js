@@ -1,4 +1,4 @@
-const cacheName = 'nowheres-end-chalkboard-v21';
+const cacheName = 'nowheres-end-chalkboard-v22';
 const base = new URL('./', self.location.href);
 const index = new URL('index.html', base).href;
 const assets = [
@@ -11,7 +11,7 @@ const assets = [
 const assetSet = new Set(assets);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets.map(url => new Request(url, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', event => {
@@ -28,7 +28,7 @@ self.addEventListener('fetch', event => {
   const { request } = event;
   if (request.method !== 'GET') return;
   if (request.mode === 'navigate' && request.url.startsWith(base.href)) {
-    event.respondWith(fetch(request).catch(async () => (await caches.open(cacheName)).match(index)));
+    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(async () => (await caches.open(cacheName)).match(index)));
   } else if (assetSet.has(request.url)) {
     event.respondWith((async () => {
       const cached = await (await caches.open(cacheName)).match(request);
