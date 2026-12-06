@@ -1,8 +1,8 @@
-const cacheName = 'nowheres-end-chalkboard-v22';
+const cacheName = 'nowheres-end-chalkboard-v24';
 const base = new URL('./', self.location.href);
 const index = new URL('index.html', base).href;
 const assets = [
-  './', 'index.html', 'board.css', 'board.js', 'strokes.js', 'art-strokes.js', 'vendor/rough.esm.js', 'manifest.webmanifest',
+  './', 'index.html', 'board.css', 'board.js', 'strokes.js', 'botanicals.js', 'art-strokes.js', 'vendor/rough.esm.js', 'manifest.webmanifest',
   'assets/chalk-lettering.js', 'assets/CabinSketch-Bold.ttf', 'assets/Caveat.ttf', 'assets/chloris-drawn.svg', 'assets/wormwood-bold.svg',
   'assets/tasting-chalk.svg', 'assets/green-hour-chalk.svg', 'assets/louche-chalk.svg',
   'assets/boheme-drawn.svg', 'assets/crimson-drawn.svg', 'assets/detour-drawn.svg',

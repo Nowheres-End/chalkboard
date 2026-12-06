@@ -1,3 +1,4 @@
+import { drawBotanical } from './botanicals.js';
 import { drawChalkCapital, drawDivider, drawTextOutline } from './strokes.js';
 import { loadChalkArtwork, renderChalkArtwork } from './art-strokes.js';
 
@@ -12,6 +13,7 @@ const feature = layer.querySelector('.feature');
 const featureCopy = feature.querySelector('p');
 const featureArt = feature.querySelector('.feature-art');
 const nextButton = document.querySelector('#next');
+const botanicalAccent = layer.querySelector('.sprig.bottom');
 const greenFairy = {
   source: 'assets/chloris-drawn.svg',
   alt: 'The Green Fairy with botanical wings, raising a glass'
@@ -31,7 +33,7 @@ const boards = [
     description: 'At the end of the day, Parisian cafés poured absinthe. They called it l’heure verte, the Green Hour.',
     featureArt: { source: 'assets/green-hour-chalk.svg', alt: 'A chalk drawing of an antique absinthe fountain' },
     caption: 'Ask for a free sample',
-    theme: 'history'
+    theme: 'history', botanical: 'fennel'
   },
   { title: ['The Green', 'Fairy'], subtitle: 'A Muse for Artists', caption: 'Chloris Verte', art: greenFairy, theme: 'story' },
   {
@@ -39,7 +41,7 @@ const boards = [
     subtitle: 'Absinthe Supérieure',
     caption: 'For Artists, Poets & Midnight Dreamers',
     art: { source: 'assets/boheme-drawn.svg', alt: 'Bohème Bleue’s blue-winged fairy raising an absinthe glass' },
-    theme: 'boheme'
+    theme: 'boheme', botanical: 'fennel'
   },
   {
     title: ['The Louche'],
@@ -47,21 +49,21 @@ const boards = [
     description: 'A slow drip of cold water turns clear absinthe cloudy. That opalescent swirl is called the louche.',
     featureArt: { source: 'assets/louche-chalk.svg', alt: 'Chalk illustration of a cloud forming as water drips into absinthe' },
     caption: 'Ask for a free sample',
-    theme: 'louche'
+    theme: 'louche', botanical: 'fennel'
   },
   {
     title: ['Crimson'],
     subtitle: 'Absinthe Supérieure',
     caption: 'Hibiscus. A little spice. A rebellious spirit.',
     art: { source: 'assets/crimson-drawn.svg', alt: 'Crimson’s red-winged fairy with a hibiscus in her dress' },
-    theme: 'crimson'
+    theme: 'crimson', botanical: 'hibiscus'
   },
   {
     title: ['Detour'],
     subtitle: 'Absinthe Supérieure',
     caption: 'Minus the licorice. More botanical. A different path.',
     art: { source: 'assets/detour-drawn.svg', alt: 'Detour’s amber-winged fairy raising an absinthe glass' },
-    theme: 'detour'
+    theme: 'detour', botanical: 'calendula'
   }
 ];
 let boardIndex = 0;
@@ -154,6 +156,7 @@ function playTransition(className) {
 
 function renderBoard(board, artwork) {
   letterText(title, board.title.join('\n'), 1250);
+  botanicalAccent.replaceChildren(drawBotanical(board.botanical || 'mint'));
   const isProduct = Boolean(board.art);
   illustration.hidden = !isProduct;
   strength.hidden = !isProduct;
@@ -206,13 +209,9 @@ function toggleFullscreen() {
 }
 
 const openingBoard = boards[boardIndex];
-const sprigs = [...layer.querySelectorAll('.sprig')];
-const [openingArt, botanical] = await Promise.all([
-  loadChalkArtwork((openingBoard.art || openingBoard.featureArt).source),
-  loadChalkArtwork(sprigs[0].querySelector('img').src)
-]);
+const openingArt = await loadChalkArtwork((openingBoard.art || openingBoard.featureArt).source);
 renderBoard(openingBoard, openingArt);
-for (const sprig of sprigs) renderChalkArtwork(sprig, botanical);
+layer.querySelector('.sprig.top').replaceChildren(drawBotanical('wormwood'));
 for (const divider of layer.querySelectorAll('.divider')) divider.replaceChildren(drawDivider());
 const priceAmount = layer.querySelector('.price-amount');
 const priceUnit = layer.querySelector('.price-unit');

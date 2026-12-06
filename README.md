@@ -25,3 +25,5 @@ The rotation opens with free samples and displays a $60 bottle price throughout.
 - [RISD Museum on Paris café culture and the Green Hour](https://alteredstates.risdmuseum.org/)
 - [Science Museum Group on the traditional absinthe fountain](https://collection.sciencemuseumgroup.org.uk/objects/co121590/drink-dispenser-france-1840-1910)
 - [Contemporary account of absinthe clouding in the glass](https://pmc.ncbi.nlm.nih.gov/articles/PMC6108674/)
+
+The corner sketches in `botanicals.js` are based on the garden illustrations and label botanical lists in the sibling Coaster project. The boards share a wormwood sketch and use mint, fennel, hibiscus, or calendula as a companion accent. Each botanical gesture is its own SVG path and finishes drawing before the next begins.
